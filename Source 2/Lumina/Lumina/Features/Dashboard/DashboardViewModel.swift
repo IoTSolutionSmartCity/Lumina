@@ -31,6 +31,11 @@ final class DashboardViewModel {
 
     var connectionState: ConnectionState { bluetooth.connectionState }
 
+    var backLight: Binding<Bool>? {
+        guard connectionState == .connected, let on = bluetooth.lampWifi.backLightOn else { return nil }
+        return Binding(get: { on }, set: { [bluetooth] in bluetooth.setBackLight($0) })
+    }
+
     func onAppear() {
         if deviceRepository.devices.isEmpty {
             showOnboarding = true

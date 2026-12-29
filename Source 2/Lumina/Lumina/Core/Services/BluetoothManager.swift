@@ -30,11 +30,13 @@ enum LampCommand: Equatable {
     case runMode(id: UInt8, red: UInt8, green: UInt8, blue: UInt8, brightness: UInt8, breath: Bool)
     case runBreath(red: UInt8, green: UInt8, blue: UInt8, minimum: UInt8, maximum: UInt8)
     case runFlow(colors: [LampColor], brightness: UInt8)
+    case setBackLight(on: Bool)
     case setWifi(ssid: String, password: String)
 
     static let colorOpcode: UInt8 = 0x02
     static let modeOpcode: UInt8 = 0x03
     static let flowOpcode: UInt8 = 0x05
+    static let backLightOpcode: UInt8 = 0x06
     static let wifiOpcode: UInt8 = 0x10
     static let scanOpcode: UInt8 = 0x11
 
@@ -54,6 +56,8 @@ enum LampCommand: Equatable {
                 data.append(contentsOf: [color.red, color.green, color.blue])
             }
             return data
+        case .setBackLight(let on):
+            return Data([Self.backLightOpcode, on ? 1 : 0])
         case .setWifi(let ssid, let password):
             let ssidBytes = Data(ssid.utf8)
             let passwordBytes = Data(password.utf8)
@@ -98,6 +102,8 @@ struct LampWifiStatus: Equatable {
     var rssi: Int
     var ipAddress: String
     var ssid: String
+    /// Nil when the lamp's board has no back light switch.
+    var backLightOn: Bool? = nil
 
     var hasAddress: Bool {
         state == .connected && ipAddress != "0.0.0.0"
@@ -118,7 +124,8 @@ struct LampWifiStatus: Equatable {
             state: state,
             rssi: Int(Int8(bitPattern: data[2])),
             ipAddress: "\(data[3]).\(data[4]).\(data[5]).\(data[6])",
-            ssid: ssid
+            ssid: ssid,
+            backLightOn: data.count > 8 + nameLength ? data[8 + nameLength] != 0 : nil
         )
     }
 }
@@ -338,11 +345,19 @@ final class BluetoothManager: NSObject {
         pump()
     }
 
+    func setBackLight(_ on: Bool) {
+        guard connectionState == .connected, let data = LampCommand.setBackLight(on: on).data else { return }
+        lampWifi.backLightOn = on
+        outgoing.removeAll { $0.continuation == nil && $0.data.first == LampCommand.backLightOpcode }
+        outgoing.append(Outgoing(data: data, continuation: nil))
+        pump()
+    }
+
     func sendWifi(ssid: String, password: String) async throws {
         guard let data = LampCommand.setWifi(ssid: ssid, password: password).data else {
             throw LampLinkError.invalidCommand
         }
-        lampWifi = LampWifiStatus(state: .joining, rssi: 0, ipAddress: "0.0.0.0", ssid: ssid)
+        lampWifi = LampWifiStatus(state: .joining, rssi: 0, ipAddress: "0.0.0.0", ssid: ssid, backLightOn: lampWifi.backLightOn)
         try await write(data)
     }
 

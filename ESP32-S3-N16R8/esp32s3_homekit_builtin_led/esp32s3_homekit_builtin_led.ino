@@ -15,6 +15,9 @@
 #include "LuminaWifiScan.h"
 #include "LuminaLink.h"
 #include "BoardLed.h"
+#include "LampButton.h"
+#include "UsbPower.h"
+#include "BackLight.h"
 
 // ---- External RGB lamp PWM pins ----
 // GPIO 9 blue, GPIO 10 red, GPIO 11 green.
@@ -30,6 +33,30 @@
   #define PWM_B_PIN 9
 #endif
 
+#ifndef PWM_W_PIN
+  #define PWM_W_PIN 12
+#endif
+
+// Set to 1 only when an RGBW strip is fitted. On an RGB strip it would turn white into dark.
+#ifndef LAMP_HAS_WHITE
+  #define LAMP_HAS_WHITE 0
+#endif
+
+#define LAMP_BUTTON_PIN 0
+
+// Set to 1 only on the USB-C board (PCB-V2-USB-C). At 0 that board keeps its LEDs off.
+#ifndef LAMP_USB_POWER
+  #define LAMP_USB_POWER 0
+#endif
+
+#if LAMP_USB_POWER && LAMP_HAS_WHITE
+  #error "The USB-C board has no white output. GPIO 12 switches its back light."
+#endif
+
+#define CC1_SENSE_PIN 4
+#define CC2_SENSE_PIN 5
+#define LED_ENABLE_PIN 6
+
 #define PWM_FREQ_HZ 5000
 #define PWM_RESOLUTION_BITS 12
 #define PWM_MAX_DUTY ((1 << PWM_RESOLUTION_BITS) - 1)
@@ -37,6 +64,7 @@
 #define PWM_R_CHANNEL 0
 #define PWM_G_CHANNEL 1
 #define PWM_B_CHANNEL 2
+#define PWM_W_CHANNEL 3
 
 struct PwmOutput {
   uint8_t pin;
@@ -46,6 +74,17 @@ struct PwmOutput {
 const PwmOutput RED_OUTPUT = { PWM_R_PIN, PWM_R_CHANNEL };
 const PwmOutput GREEN_OUTPUT = { PWM_G_PIN, PWM_G_CHANNEL };
 const PwmOutput BLUE_OUTPUT = { PWM_B_PIN, PWM_B_CHANNEL };
+const PwmOutput WHITE_OUTPUT = { PWM_W_PIN, PWM_W_CHANNEL };
+
+uint8_t shownRgb[3] = {};
+
+#if LAMP_USB_POWER
+UsbPower usbPower;
+
+uint32_t readCcMillivolts() {
+  return max(analogReadMilliVolts(CC1_SENSE_PIN), analogReadMilliVolts(CC2_SENSE_PIN));
+}
+#endif
 
 void attachPwmOutput(const PwmOutput &output) {
 #if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3
@@ -73,9 +112,30 @@ uint16_t dutyFromByte(uint8_t value) {
 }
 
 void applyRgb(uint8_t red, uint8_t green, uint8_t blue) {
-  writePwmOutput(RED_OUTPUT, dutyFromByte(red));
-  writePwmOutput(GREEN_OUTPUT, dutyFromByte(green));
-  writePwmOutput(BLUE_OUTPUT, dutyFromByte(blue));
+  shownRgb[0] = red;
+  shownRgb[1] = green;
+  shownRgb[2] = blue;
+  uint8_t white = 0;
+#if LAMP_HAS_WHITE
+  white = min(red, min(green, blue));
+  red -= white;
+  green -= white;
+  blue -= white;
+#endif
+  uint16_t duties[] = {dutyFromByte(red), dutyFromByte(green), dutyFromByte(blue), dutyFromByte(white)};
+#if LAMP_USB_POWER
+  const uint16_t sum = red + green + blue + white;
+  const uint8_t peak = max(max(red, green), max(blue, white));
+  for (uint16_t &duty : duties) {
+    duty = usbPower.scale(duty, sum, peak);
+  }
+#endif
+  writePwmOutput(RED_OUTPUT, duties[0]);
+  writePwmOutput(GREEN_OUTPUT, duties[1]);
+  writePwmOutput(BLUE_OUTPUT, duties[2]);
+#if LAMP_HAS_WHITE
+  writePwmOutput(WHITE_OUTPUT, duties[3]);
+#endif
 }
 
 void hsvToRgb(float hue, float saturation, float value, float &red, float &green, float &blue) {
@@ -190,12 +250,20 @@ class RgbwLamp : public Service::LightBulb {
       attachPwmOutput(RED_OUTPUT);
       attachPwmOutput(GREEN_OUTPUT);
       attachPwmOutput(BLUE_OUTPUT);
+#if LAMP_HAS_WHITE
+      attachPwmOutput(WHITE_OUTPUT);
+#endif
       applyState();
     }
 
     boolean update() override {
       applyState();
       return true;
+    }
+
+    void turnOff() {
+      power->setVal(0);
+      applyState();
     }
 
     void showRgb(uint8_t redByte, uint8_t greenByte, uint8_t blueByte) {
@@ -236,6 +304,36 @@ void paintFromPage(uint8_t red, uint8_t green, uint8_t blue) {
     lampPage->showRgb(red, green, blue);
   }
   BoardLed::setMirror(true, red, green, blue);
+}
+
+#if LAMP_USB_POWER
+BackLight *backLight = nullptr;
+
+bool backIsOn() {
+  return backLight->isOn();
+}
+
+void setBack(bool on) {
+  backLight->set(on);
+  LuminaLink::poke();
+}
+#endif
+
+void toggleLamp() {
+  static LuminaModes::Runner savedEffect = {};
+  static uint8_t savedRgb[3] = {0xFF, 0xB4, 0x6E};
+  const bool effectRunning = LuminaModes::runner().kind != LuminaModes::Runner::steady;
+  if (effectRunning || shownRgb[0] || shownRgb[1] || shownRgb[2]) {
+    savedEffect = LuminaModes::runner();
+    memcpy(savedRgb, shownRgb, sizeof(savedRgb));
+    LuminaModes::stopEffect();
+    lampPage->turnOff();
+    BoardLed::setMirror(true, 0, 0, 0);
+  } else if (savedEffect.kind != LuminaModes::Runner::steady) {
+    LuminaModes::runner() = savedEffect;
+  } else {
+    paintFromPage(savedRgb[0], savedRgb[1], savedRgb[2]);
+  }
 }
 
 bool wifiCameFromApp() {
@@ -281,6 +379,7 @@ void onHomeSpanStatus(HS_STATUS status) {
 
 void setup() {
   Serial.begin(115200);
+  pinMode(LAMP_BUTTON_PIN, INPUT_PULLUP);
   LuminaLink::startLog();
   delay(1000);
   LuminaLink::line("Lumina lamp started. Open this monitor at 115200.");
@@ -318,9 +417,19 @@ void setup() {
       new Characteristic::Manufacturer("Lumina");
       new Characteristic::SerialNumber("LUMINA-S3-001");
       new Characteristic::Model("ESP32S3-N16R8");
-      new Characteristic::FirmwareRevision("1.2.0");
+      new Characteristic::FirmwareRevision("2.0.0");
     lampPage = new RgbwLamp();
+#if LAMP_USB_POWER
+    backLight = new BackLight();
+  usbPower.limit = UsbPower::limitFor(readCcMillivolts());
+  LuminaLink::linef("USB-C brightness limit: %u%%.", usbPower.limit);
+  pinMode(LED_ENABLE_PIN, OUTPUT);
+  digitalWrite(LED_ENABLE_PIN, HIGH);
+#endif
   LuminaLink::setPaint(paintFromPage);
+#if LAMP_USB_POWER
+  LuminaLink::backControl() = {backIsOn, setBack};
+#endif
 
   Serial.println("\n=== HomeKit RGB Lamp Ready ===");
   Serial.printf("RGB PWM pins: R=%d G=%d B=%d, frequency=%d Hz, resolution=%d bits\n",
@@ -339,6 +448,10 @@ void handleBleCommand(const LuminaProtocol::Command &command) {
     LuminaLink::joining(command.ssid, command.password);
   } else if (command.kind == LuminaProtocol::Command::scan) {
     publishWifiScan();
+#if LAMP_USB_POWER
+  } else if (command.kind == LuminaProtocol::Command::back) {
+    setBack(command.backOn);
+#endif
   } else if (command.kind == LuminaProtocol::Command::mode || command.kind == LuminaProtocol::Command::flow) {
     LuminaModes::handle(command, applyRgb);
   } else if (command.kind == LuminaProtocol::Command::color) {
@@ -349,6 +462,21 @@ void handleBleCommand(const LuminaProtocol::Command &command) {
 }
 
 void loop() {
+#if LAMP_USB_POWER
+  if (usbPower.update(readCcMillivolts(), millis())) {
+    LuminaLink::linef("USB-C brightness limit: %u%%.", usbPower.limit);
+    applyRgb(shownRgb[0], shownRgb[1], shownRgb[2]);
+  }
+#endif
+  static LampButton button;
+  if (button.pressed(digitalRead(LAMP_BUTTON_PIN) == LOW, millis()) && !LuminaLink::seeking()) {
+    toggleLamp();
+#if LAMP_USB_POWER
+    if (button.doubled) {
+      setBack(!backIsOn());
+    }
+#endif
+  }
   if (WiFi.status() == WL_CONNECTED) {
     BoardLed::wifiUp = true;
   }

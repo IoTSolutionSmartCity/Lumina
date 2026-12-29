@@ -183,6 +183,16 @@ inline void setPaint(void (*fn)(uint8_t, uint8_t, uint8_t)) {
   paintFn() = fn;
 }
 
+struct BackControl {
+  bool (*isOn)() = nullptr;
+  void (*set)(bool) = nullptr;
+};
+
+inline BackControl &backControl() {
+  static BackControl control;
+  return control;
+}
+
 inline void (*&saveWifiFn())(const char *, const char *) {
   static void (*fn)(const char *, const char *) = nullptr;
   return fn;
@@ -254,21 +264,31 @@ inline void handlePage() {
     }
   }
 
-  char body[900];
+  char back[128] = "";
+  if (backControl().set != nullptr) {
+    if (site().hasArg("b")) {
+      backControl().set(site().arg("b") == "1");
+    }
+    const bool on = backControl().isOn();
+    snprintf(back, sizeof(back), "<form action=/><button name=b value=%d>Turn back light %s</button></form>", on ? 0 : 1, on ? "off" : "on");
+  }
+
+  char body[1024];
   snprintf(
     body,
     sizeof(body),
     "<!doctype html><meta name=viewport content=\"width=device-width,initial-scale=1\">"
     "<title>Lumina</title>"
     "<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14120e;color:#f6f1e7;font:18px system-ui}"
-    "form{display:grid;gap:14px;width:min(280px,88vw)}input{height:64px;width:100%;border:0;background:transparent}"
+    "form{display:grid;gap:14px;width:min(280px,88vw)}input{height:64px;width:100%%;border:0;background:transparent}"
     "button{height:48px;border:0;border-radius:14px;background:#f6f1e7;color:#14120e;font:inherit}</style>"
     "<form method=GET action=/>"
     "<input type=color name=c value=\"#%02X%02X%02X\">"
-    "<button>Set color</button></form>",
+    "<button>Set color</button></form>%s",
     red,
     green,
-    blue
+    blue,
+    back
   );
   site().send(200, "text/html", body);
 }
@@ -643,8 +663,8 @@ inline void publish() {
       break;
   }
 
-  uint8_t packet[8 + LuminaProtocol::maxSsid];
-  const size_t length = LuminaProtocol::encodeWifiStatus(
+  uint8_t packet[9 + LuminaProtocol::maxSsid];
+  size_t length = LuminaProtocol::encodeWifiStatus(
     packet,
     sizeof(packet),
     state,
@@ -652,6 +672,9 @@ inline void publish() {
     ip,
     ssid.c_str()
   );
+  if (length > 0 && backControl().isOn != nullptr) {
+    packet[length++] = backControl().isOn();
+  }
   if (length > 0) {
     LuminaBle::publishScan(packet, length);
   }

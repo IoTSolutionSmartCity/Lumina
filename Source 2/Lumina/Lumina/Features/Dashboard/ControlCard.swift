@@ -4,6 +4,7 @@ struct ControlCard: View {
     @Binding var brightness: Double
     @Binding var selectedColor: Color
     @Binding var isOn: Bool
+    var backLight: Binding<Bool>?
     var isBreathing: Binding<Bool> = .constant(false)
     var isFlowing: Binding<Bool> = .constant(false)
     var onMode: ((UInt8, Color, Bool) -> Void)?
@@ -17,6 +18,9 @@ struct ControlCard: View {
                 if isOn {
                     VStack(spacing: LuminaTheme.Spacing.lg) {
                         brightnessControl
+                        if let backLight {
+                            backLightToggle(backLight)
+                        }
                         colorSection
                     }
                     .transition(.asymmetric(
@@ -100,6 +104,15 @@ struct ControlCard: View {
             label: "Brightness",
             tint: selectedColor
         )
+    }
+
+    private func backLightToggle(_ isLit: Binding<Bool>) -> some View {
+        Toggle(isOn: isLit) {
+            Label("Back light", systemImage: "light.strip.2")
+                .font(LuminaTheme.Typography.headline)
+                .foregroundColor(.white)
+        }
+        .tint(LuminaTheme.neonGreen)
     }
 
     private var colorSection: some View {

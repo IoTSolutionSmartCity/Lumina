@@ -105,7 +105,7 @@ graph TB
         HS[HomeSpan Firmware v2.x]
         LB[LightBulb Service]
         DI[Device Info Service 0x180A]
-        PWM[RGBW PWM GPIO4 GPIO5 GPIO6 GPIO7]
+        PWM[RGBW PWM GPIO10 GPIO11 GPIO9 GPIO12]
         DRIVER[12V RGBW MOSFET Driver]
         STATUS[Built-in Status LED GPIO48]
         UART[Serial UART 115200 baud]
@@ -269,7 +269,7 @@ graph LR
             LB --> HUE[Characteristic Hue]
             LB --> SAT[Characteristic Saturation]
             LB --> NAME[Characteristic Name Lumina RGBW Lamp]
-            LB --> PWM[GPIO4 GPIO5 GPIO6 GPIO7 PWM]
+            LB --> PWM[GPIO10 GPIO11 GPIO9 GPIO12 PWM]
             LB --> STATUS[GPIO48 Status LED]
         end
 
@@ -294,7 +294,7 @@ graph LR
 
 - **Pairing Code:** `46637726`
 - **Wi-Fi:** Connects to `Wong / 93484972a` (configurable in code)
-- **RGBW PWM Pins:** Red `GPIO4`, Green `GPIO5`, Blue `GPIO6`, White `GPIO7`
+- **RGBW PWM Pins:** Red `GPIO10`, Green `GPIO11`, Blue `GPIO9`, White `GPIO12` (12 V V2 board; back light switch on the USB-C board)
 - **Status LED Pin:** `GPIO48` (ESP32-S3 built-in LED, active HIGH)
 - **PWM Output:** 5 kHz, 12-bit LEDC PWM for four low-side MOSFET channels
 - **Hardware Driver:** See [`ESP32-S3-N16R8/RGBW_PWM_DRIVER.md`](ESP32-S3-N16R8/RGBW_PWM_DRIVER.md)
@@ -367,10 +367,11 @@ Root Config/
 | BLE Service UUID | 180A (Device Information) |
 | BLE Write Char UUID | 2A58 |
 | BLE Advertised Name | Lumina ESP32S3 Lamp |
-| RGBW PWM Pins | Red GPIO 4, Green GPIO 5, Blue GPIO 6, White GPIO 7 |
+| RGBW PWM Pins | Red GPIO 10, Green GPIO 11, Blue GPIO 9, White GPIO 12 (12 V V2 board; back light switch on the USB-C board) |
 | Built-in Status LED Pin | GPIO 48 (active HIGH) |
 | External Driver | Four low-side logic-level N-MOSFET channels |
-| Hardware Design | `ESP32-S3-N16R8/RGBW_PWM_DRIVER.md` |
+| Hardware Design | [`PCB-V2`](PCB-V2/README.md) (12 V) or [`PCB-V2-USB-C`](PCB-V2-USB-C/README.md) (5 V from USB-C) (V1 notes: `ESP32-S3-N16R8/RGBW_PWM_DRIVER.md`) |
+| Lamp Body | [`Enclosure`](Enclosure/README.md) (V1 look), [`Enclosure-Wood`](Enclosure-Wood/README.md) or [`Enclosure-Black-Walnut`](Enclosure-Black-Walnut/README.md) |
 | Serial Baud Rate | 115200 |
 | HomeSpan Category | Lighting |
 

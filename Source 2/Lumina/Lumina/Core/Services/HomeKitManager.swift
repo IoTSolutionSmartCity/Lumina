@@ -71,7 +71,7 @@ final class HomeKitManager: NSObject {
     }
 
     func updateAccessory(_ accessory: HMAccessory, brightness: Double? = nil, color: Color? = nil, power: Bool? = nil) {
-        for service in accessory.services {
+        for service in accessory.services where service.serviceType == HMServiceTypeLightbulb {
             for characteristic in service.characteristics {
                 if let brightness = brightness,
                    characteristic.characteristicType == HMCharacteristicTypeBrightness {

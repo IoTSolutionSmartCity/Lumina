@@ -23,6 +23,7 @@ struct MainDashboardView: View {
                             brightness: $viewModel.brightness,
                             selectedColor: $viewModel.selectedColor,
                             isOn: $viewModel.isOn,
+                            backLight: viewModel.backLight,
                             isBreathing: $viewModel.isBreathing,
                             isFlowing: $viewModel.isFlowing,
                             onMode: { id, color, breath in

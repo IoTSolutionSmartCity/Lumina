@@ -11,17 +11,20 @@
 //         id 4 breath uses the last two bytes as minimum and maximum brightness.
 //         A 2-byte packet (0x03, id) runs the copy saved on the lamp.
 // Flow:   0x05, count, brightness, R, G, B, ... up to 5 colors. 流光.
+// Back:   0x06, on. Back light of the USB-C board, on its own switch.
 // Wi-Fi:  0x10, ssidLen, ssid..., passwordLen, password...
 // Scan:   0x11 from the app. The lamp replies on the scan characteristic:
 //         0x11, flags, rssi, ssidLen, ssid...
 //         flags bit 0 = password required, bit 7 = last network in this scan.
-// Status: 0x12, state, rssi, IPv4 (4 bytes), ssidLen, ssid...
+// Status: 0x12, state, rssi, IPv4 (4 bytes), ssidLen, ssid..., back
 //         state 0 = joining, 1 = connected, 2 = failed.
+//         back 0 = off, 1 = on. Left out by boards without a back light switch.
 namespace LuminaProtocol {
 
 static constexpr uint8_t colorCommand = 0x02;
 static constexpr uint8_t modeCommand = 0x03;
 static constexpr uint8_t flowCommand = 0x05;
+static constexpr uint8_t backCommand = 0x06;
 static constexpr uint8_t wifiCommand = 0x10;
 static constexpr uint8_t scanCommand = 0x11;
 static constexpr uint8_t wifiStatusCommand = 0x12;
@@ -30,7 +33,7 @@ static constexpr size_t maxPassword = 64;
 static constexpr size_t maxFlowColors = 5;
 
 struct Command {
-  enum Kind { invalid, color, wifi, scan, mode, flow } kind;
+  enum Kind { invalid, color, wifi, scan, mode, flow, back } kind;
   uint8_t red;
   uint8_t green;
   uint8_t blue;
@@ -42,6 +45,7 @@ struct Command {
   bool breath;
   bool recalls;
   bool debugLed;
+  bool backOn;
   char ssid[maxSsid + 1];
   char password[maxPassword + 1];
 };
@@ -104,6 +108,12 @@ inline Command parse(const uint8_t *data, size_t length) {
     command.flowCount = count;
     command.brightness = data[2];
     memcpy(command.flowRgb, data + 3, count * 3u);
+    return command;
+  }
+
+  if (data[0] == backCommand && length >= 2) {
+    command.kind = Command::back;
+    command.backOn = data[1] != 0;
     return command;
   }
 
