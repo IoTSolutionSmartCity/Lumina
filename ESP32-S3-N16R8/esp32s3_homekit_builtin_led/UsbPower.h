@@ -2,8 +2,13 @@
 
 #include <stdint.h>
 
+#ifndef LAMP_LEDS_PER_METRE
+  #define LAMP_LEDS_PER_METRE 30
+#endif
+
+// Heat in the silicone tubes: 40% at 60 LEDs per metre is an estimate, scaled to the strip used.
 #ifndef LAMP_LIGHT_LIMIT_PERCENT
-  #define LAMP_LIGHT_LIMIT_PERCENT 40
+  #define LAMP_LIGHT_LIMIT_PERCENT (LAMP_LEDS_PER_METRE > 24 ? 2400 / LAMP_LEDS_PER_METRE : 100)
 #endif
 
 // All strips together. Each LED is taken as 60 mA at full white.

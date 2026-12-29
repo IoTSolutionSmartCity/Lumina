@@ -12,7 +12,8 @@ A black metal frame with walnut sides, a walnut strip under the window and glowi
 - **Back:** one 260 mm piece with a 250 mm strip inside, on the lower rear rail, 90 mm above the table. Three clips hold it, and it pulls out by hand.
 - Tube needed: 772 mm, so about 800 mm with trimming. No piece can be shorter than 256 mm.
 - All three strips share R, G and B on J5, so they show the same colour. The + wire of the back strip goes to `BACK`, so the back light can be switched off by itself. The other + wires go to `+5V`.
-- These strips have 45 LEDs and draw up to 2.7 A at full white, about 1.1 A at the 40% limit. **Set `LAMP_LED_COUNT` to 45 in `UsbPower.h`**, because the firmware expects 15.
+- These strips have 45 LEDs and draw up to 2.7 A at full white, about 1.1 A at the 40% limit. **Set `LAMP_LED_COUNT` to 45 and `LAMP_LEDS_PER_METRE` to 60 in `UsbPower.h`**, because the firmware expects 15 LEDs at 30 per metre.
+- With a 30 LED per metre strip, each 250 mm piece has 7 LEDs. One piece in the box and one at the back make 14, and white may go up to 80%. The LEDs are then 33 mm apart, so separate dots may show. This was not simulated.
 - Put a 4-pin plug in the back tube's wire so the tube can come right off. The plug is not in the model.
 
 **Full white is limited to 40%.** The firmware does this when `LAMP_USB_POWER` is 1. Estimates in a 25 degree room, not measured:

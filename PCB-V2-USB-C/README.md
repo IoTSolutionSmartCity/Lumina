@@ -9,7 +9,7 @@ Open `lumina_v2_usb.kicad_pro` in KiCad 10. The schematic is also in `lumina_v2_
 ## What to buy
 
 - **LED strip:** 5 V, 4-wire, common-anode RGB, 10 mm wide. **A 12 V strip will not work.** RGBW strips, WS2812B and other strips with a data wire will not work either.
-- **Number of LEDs:** the firmware expects 15 in total, which is 250 mm of 60 LED per metre strip. For any other number, change `LAMP_LED_COUNT` in `UsbPower.h`. Too low a number can overload a laptop port.
+- **Number of LEDs:** the firmware expects 15 in total, at 30 per metre, which is 500 mm of strip. For any other strip, change `LAMP_LED_COUNT` and `LAMP_LEDS_PER_METRE` in `UsbPower.h`. Too low a number can overload a laptop port.
 - **Charger:** USB-C, 5 V 3 A, with a C-to-C cable. With 15 LEDs a 1.5 A charger is also enough.
 
 ## Connect the LEDs
@@ -39,12 +39,12 @@ The board reads the charger's current from the USB-C plug.
 
 | Charger | Limit for full white, 15 LEDs |
 |---|---|
-| USB-C, 3 A or 1.5 A | 40% |
+| USB-C, 3 A or 1.5 A | 80% |
 | Laptop port, or a USB-A to C cable | 24% |
 
 The slider still runs from 0 to 100%. White at 100% on the slider is the limit in the table. Single colours use less power, so on a USB-C charger red, green or blue alone still reaches full brightness.
 
-The 40% is for heat, not current. It was estimated for 60 LED per metre inside the silicone tubes, and not measured. Strips with more space between the LEDs run cooler, so the value can be higher. It is `LAMP_LIGHT_LIMIT_PERCENT` in `UsbPower.h`.
+The 80% is for heat in the silicone tubes, not current. It is an estimate, not a measurement. The firmware works it out from `LAMP_LEDS_PER_METRE`: 30 LEDs per metre gives 80%, and 60 gives 40%.
 
 ## Firmware
 
@@ -118,7 +118,7 @@ Electrical and design-rule checks pass. No board has been built.
 ## First power-up
 
 1. No strip. Plug into a laptop, check 3.3 V on J4, then flash the firmware.
-2. Use the 3 A charger. Check 5 V between +5V and GND at J5. The serial log should say `USB-C brightness limit: 40%`.
+2. Use the 3 A charger. Check 5 V between +5V and GND at J5. The serial log should say `USB-C brightness limit: 80%`.
 3. Connect the strips and test each colour alone. Then switch the back light off and on.
 4. Run full white for an hour in the closed lamp. Check that F1, U4 and the tubes are not too hot to touch.
 5. If the LEDs switch off and on by themselves at high brightness, the cable is losing too much voltage. Use a shorter 3 A cable.

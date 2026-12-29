@@ -26,6 +26,7 @@ int main() {
   assert(!button.pressed(true, 9000));
   assert(button.pressed(false, 9100) && !button.doubled);
 
+  static_assert(LAMP_LIGHT_LIMIT_PERCENT == 80, "30 LEDs per metre");
   assert(UsbPower::limitFor(410) == 24);
   assert(UsbPower::limitFor(920) == LAMP_LIGHT_LIMIT_PERCENT);
   assert(UsbPower::limitFor(1680) == LAMP_LIGHT_LIMIT_PERCENT);
