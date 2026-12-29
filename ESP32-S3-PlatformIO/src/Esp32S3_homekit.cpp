@@ -8,8 +8,8 @@
 
 #include <Arduino.h>
 #include <Preferences.h>
-#include <esp_arduino_version.h>
 #include <nvs.h>
+#include <esp_arduino_version.h>
 #include "HomeSpan.h"
 #include "LuminaWifi.h"
 #include "../../ESP32-S3-N16R8/esp32s3_homekit_builtin_led/LuminaBle.h"
@@ -206,7 +206,46 @@ class RgbwLamp : public Service::LightBulb {
       applyState();
       return true;
     }
+
+    void showRgb(uint8_t redByte, uint8_t greenByte, uint8_t blueByte) {
+      const float red = redByte / 255.0f;
+      const float green = greenByte / 255.0f;
+      const float blue = blueByte / 255.0f;
+      const float peak = fmaxf(red, fmaxf(green, blue));
+      const float floorValue = fminf(red, fminf(green, blue));
+      const float delta = peak - floorValue;
+      float hueDegrees = 0.0f;
+      if (delta > 0.0f) {
+        if (peak == red) {
+          hueDegrees = fmodf((green - blue) / delta, 6.0f);
+        } else if (peak == green) {
+          hueDegrees = (blue - red) / delta + 2.0f;
+        } else {
+          hueDegrees = (red - green) / delta + 4.0f;
+        }
+        hueDegrees *= 60.0f;
+        if (hueDegrees < 0.0f) {
+          hueDegrees += 360.0f;
+        }
+      }
+      const float saturationPercent = peak <= 0.0f ? 0.0f : (delta / peak) * 100.0f;
+      power->setVal(peak > 0.0f ? 1 : 0);
+      brightness->setVal(static_cast<int>(roundf(peak * 100.0f)));
+      hue->setVal(hueDegrees);
+      saturation->setVal(saturationPercent);
+      applyState();
+    }
 };
+
+RgbwLamp *lampPage = nullptr;
+
+void paintFromPage(uint8_t red, uint8_t green, uint8_t blue) {
+  LuminaModes::stopEffect();
+  if (lampPage != nullptr) {
+    lampPage->showRgb(red, green, blue);
+  }
+  BoardLed::setMirror(true, red, green, blue);
+}
 
 // Drives the onboard status LED from HomeSpan's own lifecycle status, so the
 // indicator always reflects ground truth (including immediately after a
@@ -231,16 +270,26 @@ void markWifiFromApp() {
   prefs.end();
 }
 
-// HomeSpan keeps the last SSID in its own flash namespace. A normal sketch
-// upload leaves that behind, so a lamp can boot straight into an old network.
-void forgetLeftoverWifi() {
-  nvs_handle_t wifiStore;
-  if (nvs_open("WIFI", NVS_READWRITE, &wifiStore) != ESP_OK) {
-    return;
+bool savedHomeWifi(char *ssid, size_t ssidSize) {
+  nvs_handle_t handle;
+  if (nvs_open("WIFI", NVS_READONLY, &handle) != ESP_OK) {
+    return false;
   }
-  nvs_erase_key(wifiStore, "WIFIDATA");
-  nvs_commit(wifiStore);
-  nvs_close(wifiStore);
+  uint8_t blob[128] = {};
+  size_t length = sizeof(blob);
+  const bool stored = nvs_get_blob(handle, "WIFIDATA", blob, &length) == ESP_OK && length > 0 && blob[0] != '\0';
+  nvs_close(handle);
+  if (!stored) {
+    return false;
+  }
+  strncpy(ssid, reinterpret_cast<char *>(blob), ssidSize - 1);
+  ssid[ssidSize - 1] = '\0';
+  return true;
+}
+
+void rememberWifi(const char *ssid, const char *password) {
+  markWifiFromApp();
+  homeSpan.setWifiCredentials(ssid, password);
 }
 
 void setup() {
@@ -248,23 +297,33 @@ void setup() {
   LuminaLink::startLog();
   while (!Serial && millis() < 5000) delay(10);  // wait for USB-CDC monitor, cap so headless boots don't hang
   LuminaLink::line("Lumina lamp started. Open this monitor at 115200.");
+  char saved[33] = {};
+  if (savedHomeWifi(saved, sizeof(saved))) {
+    LuminaLink::linef("Saved network \"%s\". Joining it if it can be heard.", saved);
+    LuminaLink::expectSaved(true);
+  } else {
+    LuminaLink::line("No network saved. Bluetooth for 30 seconds, then setup Wi-Fi Lumina.");
+  }
 
   BoardLed::wifiConfigured = wifiCameFromApp();
-  if (!BoardLed::wifiConfigured) {
-    forgetLeftoverWifi();
-    Serial.println("BLE first. Waiting for the Lumina app to send Wi-Fi.");
-  }
 
   LuminaBle::begin();
 
   homeSpan.setPairingCode("46637726");
+  homeSpan.setApSSID("Lumina");
+  homeSpan.setApPassword("lumina123");
+  homeSpan.setApTimeout(600);
+  LuminaLink::setSaveWifi(rememberWifi);
+  LuminaLink::setSeekPaint(applyRgb);
+  homeSpan.setPortNum(8080);
+  homeSpan.setHostNameSuffix("");
   homeSpan.setWifiBegin(LuminaLink::beginWifi);
   homeSpan.setControlPin(0);
   homeSpan.setConnectionCallback(LuminaWifi::onConnection);
   homeSpan.setStatusCallback(onHomeSpanStatus);
   homeSpan.setLogLevel(1);
 
-  homeSpan.begin(Category::Lighting, "Lumina ESP32S3 Lamp");
+  homeSpan.begin(Category::Lighting, "Lumina ESP32S3 Lamp", "lumina");
 
   new SpanAccessory();
     new Service::AccessoryInformation();
@@ -274,7 +333,8 @@ void setup() {
       new Characteristic::SerialNumber("LUMINA-S3-001");
       new Characteristic::Model("ESP32S3-N16R8");
       new Characteristic::FirmwareRevision("1.2.0");
-    new RgbwLamp();
+    lampPage = new RgbwLamp();
+  LuminaLink::setPaint(paintFromPage);
 
   Serial.println("\n=== HomeKit RGB Lamp Ready ===");
   Serial.printf("RGB PWM pins: R=%d G=%d B=%d, frequency=%d Hz, resolution=%d bits\n",
@@ -285,11 +345,9 @@ void handleBleCommand(const LuminaProtocol::Command &command) {
   if (command.kind == LuminaProtocol::Command::wifi) {
     markWifiFromApp();
     homeSpan.setWifiCredentials(command.ssid, command.password);
-    if (WiFi.status() == WL_CONNECTED) {
-      WiFi.disconnect(false, false);
-    }
     LuminaBle::statusDue() = true;
     BoardLed::celebrateWifi();
+    LuminaLink::notePhoneWifi();
     LuminaLink::joining(command.ssid, command.password);
   } else if (command.kind == LuminaProtocol::Command::scan) {
     publishWifiScan();
@@ -311,7 +369,9 @@ void loop() {
     LuminaLink::poke();
   }
   LuminaLink::tick();
-  LuminaModes::tick(applyRgb);
+  if (!LuminaLink::seeking()) {
+    LuminaModes::tick(applyRgb);
+  }
   LuminaProtocol::Command command;
   if (LuminaBle::takeEvent(command)) {
     handleBleCommand(command);
