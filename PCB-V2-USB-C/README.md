@@ -77,7 +77,7 @@ All 53 parts have a 立创商城 number, including the connectors. The LED strip
 3. Run the design-rule check (DRC) and compare the board with the picture above.
 4. Export the BOM. If the numbers are missing, use the files below.
 
-This import has not been tested. 嘉立创's guide names KiCad 5.1 and 5.9 and does not say whether part numbers are kept.
+In the import file, parts use the centre and direction of 嘉立创's own part drawings, so they can differ from the KiCad file. The copper is the same. Import it into a new, empty project, not over an older import.
 
 **From the ready-made files**
 
@@ -93,7 +93,7 @@ Upload these on the 嘉立创 SMT order page:
 
 1. Choose assembly on the top side, and ask for the through-hole parts (插件) too: C1, J3, J4 and J5.
 2. Check that every part is in stock.
-3. Check each part below in the preview, and rotate it if it is wrong. The files use KiCad's angles, and 嘉立创's can differ.
+3. Check each part below in the preview, and rotate it if it is wrong. The placement was checked against 嘉立创's drawings for all parts except **U2, U3, C1 and F1**, so look at U2, U3 and C1 first. F1 has no direction.
 
 | Part | Correct position |
 |---|---|

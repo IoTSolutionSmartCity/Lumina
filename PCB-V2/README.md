@@ -54,7 +54,7 @@ The files for JLCPCB are in `fabrication/`: Gerbers, parts list and placement.
 Electrical and design-rule checks pass, but no board has been built. Check these by hand:
 
 1. Compare the datasheet drawing of J1 (jack) with its footprint. J5 and D4 have been compared, and J5 has side wire entry.
-2. Check part rotation and stock in the JLCPCB preview.
+2. Check part rotation and stock in the JLCPCB preview. The placement was checked against their drawings for all parts except U2, U3, C1, D2, D3 and F1.
 3. D4 is run from 3.3 V, below its listed 3.7 V minimum. Espressif's DevKitC-1 does the same.
 4. Keep metal at least 15 mm away from the antenna. The V1 frame is metal, so test Wi-Fi in the frame.
 
