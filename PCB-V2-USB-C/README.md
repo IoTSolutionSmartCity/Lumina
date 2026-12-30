@@ -79,6 +79,8 @@ All 53 parts have a 立创商城 number, including the connectors. The LED strip
 
 In the import file, parts use the centre and direction of 嘉立创's own part drawings, so they can differ from the KiCad file. The copper is the same. Import it into a new, empty project, not over an older import.
 
+If 嘉立创EDA shows a list of changes (导入变更), look for rows marked `修改网络`. **If one changes `GND`, `+5V` or `VBUS` to another net, cancel.** Applying it would short the board. Rows that only change an `unconnected-` pin to `-` are harmless.
+
 **From the ready-made files**
 
 Upload these on the 嘉立创 SMT order page:
