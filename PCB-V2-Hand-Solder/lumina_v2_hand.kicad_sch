@@ -2280,7 +2280,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Fuse"
+		(symbol "Device:Polyfuse"
 			(pin_numbers
 				(hide yes)
 			)
@@ -2293,7 +2293,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "F"
-				(at 2.032 0 90)
+				(at -2.54 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2302,8 +2302,8 @@
 					)
 				)
 			)
-			(property "Value" "Fuse"
-				(at -1.905 0 90)
+			(property "Value" "Polyfuse"
+				(at 2.54 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2313,7 +2313,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at -1.778 0 90)
+				(at 1.27 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2321,6 +2321,7 @@
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
 			(property "Datasheet" ""
@@ -2334,7 +2335,7 @@
 					)
 				)
 			)
-			(property "Description" "Fuse"
+			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2345,7 +2346,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "fuse"
+			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2356,7 +2357,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "*Fuse*"
+			(property "ki_fp_filters" "*polyfuse* *PTC*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2367,10 +2368,22 @@
 					)
 				)
 			)
-			(symbol "Fuse_0_1"
+			(symbol "Polyfuse_0_1"
+				(polyline
+					(pts
+						(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(rectangle
-					(start -0.762 -2.54)
-					(end 0.762 2.54)
+					(start -0.762 2.54)
+					(end 0.762 -2.54)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -2392,7 +2405,7 @@
 					)
 				)
 			)
-			(symbol "Fuse_1_1"
+			(symbol "Polyfuse_1_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 1.27)
@@ -6347,11 +6360,11 @@
 				)
 			)
 		)
-		(pin "2"
-			(uuid "8da4ed91-2d64-4ad7-ac09-45db09399b29")
-		)
 		(pin "1"
-			(uuid "d3d40208-8a8c-431b-93df-5acaea64f56e")
+			(uuid "cfcbf206-7107-40ec-b1ad-eb08a75b9fef")
+		)
+		(pin "2"
+			(uuid "4064c9a6-3e5b-4675-aee3-962c9ce260f7")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -6427,10 +6440,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "46020ee0-2b27-49f3-ab12-bd1c1a947b3d")
+			(uuid "d6baf330-db47-4bef-a0e8-2be006bd66da")
 		)
 		(pin "1"
-			(uuid "2578be3e-76af-4807-ade1-9a85d40b4c7a")
+			(uuid "99087bf2-13dd-4d94-8575-6babba5473f8")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -6576,7 +6589,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "79ce3af7-faf7-4ee4-b8ed-e2bea473a561")
+			(uuid "8de92e80-a814-4e54-a3dd-649a8378c8d2")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -6651,7 +6664,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "653acf51-9ec9-454f-81ee-a3b5e87a94c8")
+			(uuid "d65269c3-2c8a-4528-86f2-5c97819cbf08")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -6768,71 +6781,71 @@
 				)
 			)
 		)
-		(pin "2"
-			(uuid "deb49d2d-fc7a-4516-b5e8-8262d9742b29")
+		(pin "13"
+			(uuid "33df1107-d2dd-4958-900c-dd7fe4639d89")
 		)
 		(pin "15"
-			(uuid "9da5e18d-0a9f-44e3-931a-8e74a9fc9ce4")
-		)
-		(pin "16"
-			(uuid "f19f1f3d-6274-4ec5-818b-040ebd219bdc")
-		)
-		(pin "20"
-			(uuid "301af918-c330-42b7-be23-87717b58683b")
-		)
-		(pin "6"
-			(uuid "0a8d2369-9881-485e-8fc0-74cc80c95e18")
-		)
-		(pin "5"
-			(uuid "fe52e0e1-b6dd-4ea5-b8a8-25a1fe1347df")
-		)
-		(pin "7"
-			(uuid "f7b1ab07-e09c-4297-9916-2273126a4877")
-		)
-		(pin "19"
-			(uuid "ce1cb763-7938-4eb7-8ae6-ac4c69acf4cf")
-		)
-		(pin "3"
-			(uuid "c56e8cfa-459b-4ea5-ba60-5c9b2993e7d7")
-		)
-		(pin "10"
-			(uuid "e7920371-09fb-45d7-af2b-0bdcd4278e11")
-		)
-		(pin "9"
-			(uuid "71fe0b83-bc3a-4ec6-a49a-ffdda8b1f5cb")
-		)
-		(pin "22"
-			(uuid "164f4b73-bf38-47fd-8f80-2df1451719ec")
-		)
-		(pin "21"
-			(uuid "7f2fe6ed-12ee-4866-b04e-f50d90508a67")
-		)
-		(pin "13"
-			(uuid "cb17a657-c72e-4a7d-9386-bd9687aac739")
-		)
-		(pin "18"
-			(uuid "53ca42cf-f136-48be-902c-53023928f535")
-		)
-		(pin "12"
-			(uuid "c85b725c-cf6c-401a-ac92-7cc5bee50d7e")
-		)
-		(pin "11"
-			(uuid "d41907db-d2cd-469e-8693-20d687488804")
-		)
-		(pin "1"
-			(uuid "6684cd07-ca74-40bf-95db-8e5c77509541")
-		)
-		(pin "8"
-			(uuid "d09185be-7cbe-4518-b2e0-59287c3a2365")
-		)
-		(pin "4"
-			(uuid "615dc7c9-05fb-457c-9456-ccfe1d3986ea")
+			(uuid "02b360d8-4d63-49d3-b0dd-12121e705635")
 		)
 		(pin "14"
-			(uuid "31c67659-4ab7-484a-b7e1-db4e53f355d2")
+			(uuid "a83db589-7592-49b1-b9ba-a1358e781e51")
+		)
+		(pin "16"
+			(uuid "9947f265-325c-4679-b1d1-49e63e0621e9")
+		)
+		(pin "1"
+			(uuid "bf3ec546-1c5d-42f4-aa17-577cddf86a48")
+		)
+		(pin "2"
+			(uuid "b89ce255-33a3-40d9-8e07-7bf169d50b4c")
+		)
+		(pin "20"
+			(uuid "79d25eb9-04e2-40e3-80fc-11534d24864e")
+		)
+		(pin "7"
+			(uuid "6a75c559-efa0-4aec-a321-aa7a52f8bc1c")
 		)
 		(pin "17"
-			(uuid "263e6755-e252-4616-b702-12c82cd4e147")
+			(uuid "b1d11beb-e4f0-498d-ba07-902a03b01784")
+		)
+		(pin "10"
+			(uuid "abbda168-6800-45f4-bbf9-404171e2f19c")
+		)
+		(pin "4"
+			(uuid "6a4a2fe9-bd37-4d6a-a546-1f1caf1e2841")
+		)
+		(pin "5"
+			(uuid "5ab86ca4-adb4-443e-9211-e609dc52c3a2")
+		)
+		(pin "22"
+			(uuid "b0134abf-6ec1-424a-a749-1b51cc9f9368")
+		)
+		(pin "21"
+			(uuid "5c4b3dbf-3cc0-42a8-a786-abf96fe575d0")
+		)
+		(pin "11"
+			(uuid "ba8fac7d-8964-4503-acde-8f7619e389af")
+		)
+		(pin "3"
+			(uuid "5cc80e22-e7d3-45e6-93eb-53fd4d5d83bf")
+		)
+		(pin "18"
+			(uuid "455fa672-63bb-48ea-9fac-45ddb2b4f283")
+		)
+		(pin "6"
+			(uuid "be35ff66-5800-4115-b3ca-92502b0c7501")
+		)
+		(pin "12"
+			(uuid "f674befc-87e6-4dee-a918-36020cd47528")
+		)
+		(pin "9"
+			(uuid "cae7570c-dc63-4030-a130-e39789548432")
+		)
+		(pin "19"
+			(uuid "45e60f36-74fa-4c1f-b912-c31a9964438a")
+		)
+		(pin "8"
+			(uuid "3aff3bd2-f74c-43ca-86c2-deb015c2ff2e")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -6907,7 +6920,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a3731e71-c490-4425-8128-d87a3968de4d")
+			(uuid "6cb795f5-1a07-4b17-a195-8eff26b32f47")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -6982,7 +6995,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f52924d6-312e-4cd5-afac-8c5b4e6496b5")
+			(uuid "d7047ae2-f30d-4609-8af7-3713bb7428d1")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -7100,10 +7113,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f7afd8d0-b727-49e0-b699-a9857ad67ec5")
+			(uuid "f3cbfeb2-8683-491d-aaa7-bb31d95a4ef5")
 		)
 		(pin "2"
-			(uuid "fb4a5781-5239-4b79-a5e3-512165374a1f")
+			(uuid "7cd5cf6f-00aa-4798-9248-8a5c7d7ca7bd")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -7222,11 +7235,11 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "ca8b6414-f3a8-4fd6-be87-e9b414d6e2f3")
-		)
 		(pin "2"
-			(uuid "305353d9-fb0b-417c-a1b1-2910ab808e87")
+			(uuid "6ce02c7c-33e0-4637-94f8-818d3c7a4cab")
+		)
+		(pin "1"
+			(uuid "3562bdf8-82bb-42b9-9557-dc33804a0122")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -7302,10 +7315,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "903d455c-ef5b-4444-a299-9277f04b23f8")
+			(uuid "5d69c533-ad24-4406-ba6a-2453d06e1939")
 		)
 		(pin "2"
-			(uuid "64be6486-b13f-4dcb-87d0-da2652c96f72")
+			(uuid "c896c5d2-25b4-4a2b-a9ae-d8d6d9921cd9")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -7380,7 +7393,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "24343c8a-7f92-46aa-9be2-7868c0a1d313")
+			(uuid "70bd40ff-39c6-4a64-acd3-59ddd227f915")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -7455,7 +7468,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "afc3f87a-b47a-47cc-af49-42606175ebd3")
+			(uuid "208a0db5-b72f-44dd-ae3f-5fbf2c26689f")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -7530,7 +7543,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "eb43410c-a407-49b4-bd36-95660b444d67")
+			(uuid "6f4de373-17cd-42d8-af49-65cabc285f3f")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -7605,11 +7618,11 @@
 				)
 			)
 		)
-		(pin "2"
-			(uuid "26a74cfb-499c-45be-964d-e626ebe1b9a5")
-		)
 		(pin "1"
-			(uuid "64319c28-73b3-4469-bd95-3cb9c63e9d92")
+			(uuid "6278c737-52cf-4753-bc88-77a731c48d4b")
+		)
+		(pin "2"
+			(uuid "9e73d0e0-8666-4a9d-bcbb-d2aeed422c85")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -7685,10 +7698,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "316ed28c-7997-41c3-8c79-1a49f2a034ce")
+			(uuid "5e488877-0388-4cd5-90ba-644b22da75db")
 		)
 		(pin "1"
-			(uuid "17458842-f185-4461-b13b-312be8bf9577")
+			(uuid "9a3e7bcc-b037-48a4-9aa8-51c69b8ef872")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -7763,7 +7776,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "540e4fff-e8d4-4162-992b-a8f53de9f5e3")
+			(uuid "e7d947bb-24fc-451e-a1d9-32c23594a4cd")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -7838,7 +7851,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "53229a33-38d9-46e4-9a69-e31d7d5ba11d")
+			(uuid "7ee22c7e-b436-47f2-8301-6a6f9ffa309d")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -7955,71 +7968,71 @@
 				)
 			)
 		)
-		(pin "8"
-			(uuid "08a683f9-a6c2-472d-b5de-db0ad0a75720")
-		)
-		(pin "19"
-			(uuid "7417d7fa-88e0-4cc2-927b-3af89f8d4b4d")
-		)
-		(pin "13"
-			(uuid "bd280361-2774-4bf5-b763-e709eff9df77")
-		)
-		(pin "12"
-			(uuid "53bbed0b-bc3c-4eb8-8ce4-253bb9e1b392")
-		)
-		(pin "16"
-			(uuid "7d058a8e-b915-4da2-a44c-21fd8bc9b782")
-		)
-		(pin "10"
-			(uuid "4cafd09b-1010-4cef-84ae-9e0cea4c8eab")
-		)
-		(pin "15"
-			(uuid "6caa284a-5010-476b-a7fe-38cbf81372f2")
-		)
-		(pin "14"
-			(uuid "d4df2cc8-0ce3-4f9a-80ce-c8973231d013")
-		)
-		(pin "1"
-			(uuid "a24a267a-a78b-47f2-afb4-aa8656632f6c")
-		)
-		(pin "9"
-			(uuid "e713e91f-9733-49c6-8f94-e91e32e66d0f")
+		(pin "5"
+			(uuid "b0a64d69-6b88-4d19-92dd-f6809a544895")
 		)
 		(pin "7"
-			(uuid "d64c7d83-52e0-46e9-a6fa-5300ab55d572")
+			(uuid "40dc94a4-fe10-4c91-a159-13dcee63043f")
 		)
-		(pin "20"
-			(uuid "0ff94fc8-00ab-4217-b23c-b4b5034d976b")
+		(pin "13"
+			(uuid "cf035642-56b2-4435-a04a-777213ca082b")
 		)
-		(pin "17"
-			(uuid "57498360-58d7-4e66-944f-c2c1b0cbb2de")
-		)
-		(pin "6"
-			(uuid "f1091f42-2828-47fa-8353-35add70cf2e0")
+		(pin "12"
+			(uuid "b06b1d40-1be2-41d4-a5da-b13f55528ad2")
 		)
 		(pin "11"
-			(uuid "07a593a9-cdca-4111-bd57-7b0f05fe6cb9")
+			(uuid "9accb86d-cf50-4419-bdb9-7a1e38ce9cfd")
 		)
-		(pin "5"
-			(uuid "f34310d5-59c1-4156-b1dc-15364069fb40")
+		(pin "8"
+			(uuid "e3c22ffa-0f17-406a-ae4a-ca8bff1a07e1")
 		)
 		(pin "2"
-			(uuid "0d44d2fc-1679-4543-a418-d13ae0be3dd0")
+			(uuid "8e054be4-8c68-4cce-8b7b-2b35097dc747")
+		)
+		(pin "10"
+			(uuid "a957bab3-fff8-44f5-b6dc-1c32b6947d58")
+		)
+		(pin "15"
+			(uuid "1d92b20a-bcc7-4f23-b14d-d15b803d6f3b")
+		)
+		(pin "6"
+			(uuid "46678727-3502-4c36-930a-bdde9e7e5540")
+		)
+		(pin "9"
+			(uuid "f736e56c-8bae-4077-ab02-1fb0d86000ce")
+		)
+		(pin "1"
+			(uuid "1694bd39-605c-4151-80c4-8dafdc6f8a14")
 		)
 		(pin "4"
-			(uuid "3e524f2b-fdb7-41fa-a5ea-c0741ce0049a")
+			(uuid "e2825a98-9069-446b-9df6-c31c98097345")
 		)
 		(pin "3"
-			(uuid "aede3669-fd72-4568-b73e-c06dea199a17")
+			(uuid "9636e857-4480-4b30-898f-468f564cabb1")
 		)
-		(pin "18"
-			(uuid "554f1d93-f987-4ba7-a719-95d76ddd0122")
+		(pin "16"
+			(uuid "22ff9c03-f5ac-4e37-b0a9-659db652f030")
 		)
-		(pin "21"
-			(uuid "ef15541e-095d-4c2b-8c79-61f7908bdf7c")
+		(pin "14"
+			(uuid "46fc1277-cd50-41ba-b6fa-c49220d9b03e")
+		)
+		(pin "17"
+			(uuid "6bea6d71-b7c1-4267-b25e-897b76d944d4")
+		)
+		(pin "20"
+			(uuid "9ec42daf-2b66-4352-85ea-821276d4ef2e")
 		)
 		(pin "22"
-			(uuid "0becc1dc-143a-4da4-8533-c7e17814956e")
+			(uuid "25985529-db10-47a3-ac56-41f38bb1fff0")
+		)
+		(pin "21"
+			(uuid "2a27fe9a-0856-4968-b1af-2657f118123a")
+		)
+		(pin "19"
+			(uuid "8b341def-3add-42d9-8043-78f21b9e1587")
+		)
+		(pin "18"
+			(uuid "5569ddeb-9514-4e03-9214-ddbca370fc94")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -8031,7 +8044,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Fuse")
+		(lib_id "Device:Polyfuse")
 		(at 74.93 49.53 0)
 		(unit 1)
 		(body_style 1)
@@ -8052,7 +8065,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2A slow"
+		(property "Value" "JK30-185"
 			(at 77.53 50.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8063,7 +8076,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder"
+		(property "Footprint" "Capacitor_THT:C_Disc_D9.0mm_W2.5mm_P5.00mm"
 			(at 74.93 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8094,7 +8107,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3158638"
+		(property "LCSC" "C369103"
 			(at 74.93 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8105,7 +8118,7 @@
 				)
 			)
 		)
-		(property "Supplier Part" "C3158638"
+		(property "Supplier Part" "C369103"
 			(at 74.93 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8127,7 +8140,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "SF-1206S200-2"
+		(property "Manufacturer Part" "JK30-185"
 			(at 74.93 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8138,11 +8151,11 @@
 				)
 			)
 		)
-		(pin "2"
-			(uuid "8f12c150-556f-43a0-9063-11d542ae4b7d")
-		)
 		(pin "1"
-			(uuid "52b341db-1301-49b5-8826-412aeb2daae7")
+			(uuid "81ce3720-c5a6-4500-bcc5-f9aed760b538")
+		)
+		(pin "2"
+			(uuid "78108566-bf95-480f-b110-1a7dc3fc69ed")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -8217,7 +8230,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0ec86af9-7e48-4562-9d34-b0ed350ab83c")
+			(uuid "50492913-3b45-482c-833a-e2b65c8560d1")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -8363,7 +8376,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "501a431c-8919-4830-9218-48afec902cb0")
+			(uuid "82757aa4-ea3f-4586-9326-7b5116956f74")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -8438,7 +8451,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "97589c79-6f08-4035-b1d5-d2835c0cec94")
+			(uuid "67d830c5-4d4e-4e33-87fa-c7ce1c34ce95")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -8513,7 +8526,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "2a114203-7786-47e8-a060-97c431bc5de4")
+			(uuid "4b6f18d0-3f90-499b-abc0-d59c27abba88")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -8588,11 +8601,11 @@
 				)
 			)
 		)
-		(pin "2"
-			(uuid "fb812e02-dba9-46db-aa56-e8a568138da4")
-		)
 		(pin "1"
-			(uuid "530a720e-48e6-4279-bbbd-9edc15da67b6")
+			(uuid "bb938ba6-08e9-4d70-9dea-5b9af6eff792")
+		)
+		(pin "2"
+			(uuid "5d4859dc-b161-4646-a4a2-e321fd6abaee")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -8667,7 +8680,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "4b85258f-3e95-4331-ad57-44db7a52294f")
+			(uuid "453be545-9ac9-4216-b371-7ba200541a8a")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -8742,11 +8755,11 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "d1fcf7f2-05bb-4eb9-a9ca-77116dee2bdd")
-		)
 		(pin "2"
-			(uuid "08161286-84ee-42eb-b62a-3ef75e06759a")
+			(uuid "ac8d0cdd-87ac-402e-9903-965a42e139be")
+		)
+		(pin "1"
+			(uuid "88c2a807-3edb-4b23-af30-56190ce75e4f")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -8821,11 +8834,11 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "786175a9-c241-4f30-83b7-bf53ab274f69")
-		)
 		(pin "2"
-			(uuid "ad34ac23-018a-4077-930a-cacd2b38f54c")
+			(uuid "e3a6a383-92b2-4031-b9b7-88144a2f0a84")
+		)
+		(pin "1"
+			(uuid "52543bb4-7d77-44b2-84f0-52e35c73fe70")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -8901,10 +8914,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c056ee5a-1a25-4062-b2c2-3c5c6a9e85b0")
+			(uuid "fcbbb1a1-de85-435b-b96e-57929b69fcbb")
 		)
 		(pin "2"
-			(uuid "d8705b22-a9fd-40e0-a64e-58322e2caed6")
+			(uuid "f03cfe60-c13b-485a-962b-feab213e7547")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -8979,7 +8992,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7ccefecd-893f-4a8e-a5fd-2caa7ca0da4a")
+			(uuid "db62e9f7-6857-4fec-bc53-aec52d6d3828")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -9054,7 +9067,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5a364d1e-50df-4105-b112-2b0256c5e723")
+			(uuid "bfd478f4-b98b-4f22-bea4-69d1d710920b")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -9130,10 +9143,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5a7121c8-20fb-4326-ba0d-08d31f2ce098")
+			(uuid "b9e8c8e2-1ddb-4e4e-9f7c-dc80d4c0de12")
 		)
 		(pin "2"
-			(uuid "764baa06-b9b7-4631-b3b9-f9312c1569aa")
+			(uuid "5cb76a8f-35d4-4ae7-b0a8-0a9d7c2d9f33")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -9208,11 +9221,11 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "d3fa174c-a4e6-4f83-b157-6b6b1a7ce0c4")
-		)
 		(pin "2"
-			(uuid "b7bdad71-efb8-4826-8111-ee5a79f8d962")
+			(uuid "11167269-04f1-4cf0-9975-a5f12496e877")
+		)
+		(pin "1"
+			(uuid "be47df2e-ee31-4b3a-ad59-423151d6019a")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -9331,14 +9344,14 @@
 				)
 			)
 		)
-		(pin "2"
-			(uuid "9a32d6af-1341-47a5-a2da-5a52c3cdc346")
-		)
 		(pin "1"
-			(uuid "f3aaf9c6-c9ac-45fd-92a0-88feda373697")
+			(uuid "a4e76fdd-6a68-4260-bc03-dfb1b2aee2a8")
 		)
 		(pin "3"
-			(uuid "aee66737-6b66-40e3-bf63-127d05a273e3")
+			(uuid "a041bf46-b538-4150-8ace-37972e05ee35")
+		)
+		(pin "2"
+			(uuid "a48f9be7-7888-4f1d-b8a5-d89b4aaba8a5")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -9413,11 +9426,11 @@
 				)
 			)
 		)
-		(pin "2"
-			(uuid "d2d71cf2-7fcf-4da7-9f31-92109ac83c45")
-		)
 		(pin "1"
-			(uuid "ed96e515-5a3c-45da-bc3e-d662b2c277c1")
+			(uuid "c3ad51e1-13b6-47b1-9c7b-8ea90d3866a2")
+		)
+		(pin "2"
+			(uuid "c0a443bb-ea11-471c-bbc2-dbe8cf2e4d0b")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -9537,13 +9550,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "902e0116-6844-4e82-aa2a-b91e52930dbc")
+			(uuid "34b610a2-719e-44fd-9311-4ef2c67c363d")
 		)
 		(pin "3"
-			(uuid "befe0227-a4ff-44a7-843e-2c753453ace4")
+			(uuid "2d2c2fc7-63fb-4996-9152-c10c205f3739")
 		)
 		(pin "2"
-			(uuid "041bce05-eacf-4f30-a5cd-0d27860182d6")
+			(uuid "f7342a8a-512f-478f-9e9c-1f7c03927a83")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -9619,10 +9632,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "741a7a06-f575-4ce7-ad63-ab165c55681f")
+			(uuid "49ac1eb6-7042-460f-b6e9-c1b087d20a46")
 		)
 		(pin "2"
-			(uuid "5bb0aee7-57fa-47dc-af71-7ad18232c4a8")
+			(uuid "f3441391-e07a-4a1d-ae45-f2d594766c71")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -9739,20 +9752,20 @@
 				)
 			)
 		)
-		(pin "4"
-			(uuid "220ff88d-6efc-40e2-b512-ab33982004ef")
+		(pin "3"
+			(uuid "61555ef4-4335-4115-8d21-db67bb193af5")
 		)
 		(pin "2"
-			(uuid "5a6efcf6-67d4-4414-a7d5-612a721b9332")
-		)
-		(pin "5"
-			(uuid "9eb8f2e0-9174-4fca-9b01-b7acd3c42d8c")
-		)
-		(pin "3"
-			(uuid "2a9472ca-354b-4614-a415-10cef791a90f")
+			(uuid "427987af-c039-43da-8466-d895bcc6767a")
 		)
 		(pin "1"
-			(uuid "ff27ec8f-537d-4abd-8ed7-93ecba1030f4")
+			(uuid "589cca07-da55-4a09-a263-cdb86d7bc297")
+		)
+		(pin "5"
+			(uuid "9037548b-0d9d-4931-9a34-ad2642a90f14")
+		)
+		(pin "4"
+			(uuid "7abd03ed-53a1-426e-899d-92a0f0e97f91")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -9898,7 +9911,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0bf4af9a-deec-4361-94ee-49af74cf7da5")
+			(uuid "619dee22-9932-454a-9f7c-d6d1febef2cd")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -9973,11 +9986,11 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "80f862fa-f5cc-4f4c-86cb-c3dbb98dfbee")
-		)
 		(pin "2"
-			(uuid "c4e84d63-b3a1-43d8-b92c-07cf42aebcfe")
+			(uuid "f1bfd681-2d6a-4e8d-a396-c885acdbe90b")
+		)
+		(pin "1"
+			(uuid "9d4d72af-4a2c-4154-af59-68d5295f007c")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -10052,7 +10065,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9fddf6f2-d879-4544-b8b7-ae33fb163ab5")
+			(uuid "0cbd2b8f-3c97-45b3-a5db-4b8cf0bd7e28")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -10127,7 +10140,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8467b30b-3dfe-4c32-b1bb-3ca38fc7d29f")
+			(uuid "3b52b4c2-3a53-4b34-8e32-dee49a11e344")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -10202,7 +10215,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1ec0d579-8da7-4869-9127-27834257a58b")
+			(uuid "9f085fe9-e1e5-4806-ba42-9bc1c2d99269")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -10277,7 +10290,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3f99824d-6df2-4c40-aef5-f28bd1de0883")
+			(uuid "b56408ab-2bc9-4ec0-812d-fc8b310c0971")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -10352,11 +10365,11 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "f2a9a070-46c3-43d1-9e62-026b4c430cca")
-		)
 		(pin "2"
-			(uuid "ae033a15-1dd2-4019-9cda-1116673d3e16")
+			(uuid "806f224b-2ddd-4d54-873e-1388ccf92479")
+		)
+		(pin "1"
+			(uuid "276814c5-f4ea-4262-ba42-9beff3fc4597")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -10431,7 +10444,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "94dc259f-f33e-419d-923b-d0a28850641a")
+			(uuid "7933d4f1-bfe5-4e8c-bedf-ae5eb6b6f130")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -10506,7 +10519,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "23b3c5eb-aa70-44b2-bb1d-35614754e47c")
+			(uuid "937e5912-2651-4a53-bed1-27338781d5df")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -10623,26 +10636,26 @@
 				)
 			)
 		)
-		(pin "A9"
-			(uuid "005ef9db-27fc-4e89-98af-bc086a204221")
-		)
-		(pin "B5"
-			(uuid "cde57a2f-5752-49a4-bd5f-b1caf954350f")
-		)
-		(pin "A5"
-			(uuid "5a85e730-4ac3-48f6-8bc5-b10d30facd13")
-		)
 		(pin "A12"
-			(uuid "60b4c52d-9198-4e2d-b4e5-f40a6fde01b7")
-		)
-		(pin "B9"
-			(uuid "e022b77a-84f9-40ab-b6c1-ce0e797134c3")
+			(uuid "1f9d43e8-81b0-4268-adba-a4f40fb4fe63")
 		)
 		(pin "B12"
-			(uuid "3601f8e6-f2ff-4872-8bfa-243e2b052b98")
+			(uuid "0b6a9450-00e8-4f4f-b58a-882676b3d3fc")
+		)
+		(pin "B9"
+			(uuid "c7e5c570-4ed3-4f74-993e-b5239504c5e5")
 		)
 		(pin "SH"
-			(uuid "49066938-5f02-4d64-bbb6-7f01525d68ce")
+			(uuid "918063cf-6082-405b-8ce2-f7d925f6ad99")
+		)
+		(pin "A9"
+			(uuid "eef75412-546b-4f23-8d22-cd6e43dbad01")
+		)
+		(pin "B5"
+			(uuid "8d8bbce7-560e-4137-ad8f-5a36208b2a47")
+		)
+		(pin "A5"
+			(uuid "ca7c05da-a6f6-48b8-b433-4651c58873af")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -10717,7 +10730,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0412d5d2-1546-487d-9063-f4b75e573b91")
+			(uuid "84b882ed-d2e7-4f63-9ffd-54355c385753")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -10834,11 +10847,11 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "076036f9-0936-4d0a-b99c-5511d8656f27")
-		)
 		(pin "2"
-			(uuid "dad0fc8b-1417-4b07-8971-096d4584bcc7")
+			(uuid "394c9e08-7887-4797-887c-fce3ff63db8a")
+		)
+		(pin "1"
+			(uuid "06143f03-d046-4017-bf61-502339dd08a4")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -10984,7 +10997,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8ce7163c-4203-4ed6-a1d6-225af3a370e7")
+			(uuid "d6fda358-2ccf-4e8b-a32f-d9fb77812296")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -11059,7 +11072,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1d79b15a-356f-4ba8-9e6b-6122e76db036")
+			(uuid "6824c6e6-fa04-4b7c-b69b-be37cfb52ad9")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -11134,7 +11147,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "265cbb5c-c828-4d7c-9527-71c8c047ae6c")
+			(uuid "196e6801-18b2-43a6-a81c-c3f6573404bb")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -11209,7 +11222,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "28a52dc0-42bc-4183-bd53-38855b280b9c")
+			(uuid "3f4cadf4-8e14-4331-849e-a2e0a5e26081")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -11328,14 +11341,14 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "6c93b64c-5afe-4c1b-9f91-e1f8e75115b1")
-		)
 		(pin "3"
-			(uuid "b9279207-a763-4815-b3fc-96ecaa554a89")
+			(uuid "4322bfb9-e3e6-42a6-84bc-1e38bbd1a062")
+		)
+		(pin "1"
+			(uuid "867f9db9-5f65-4555-8f7e-daa9a0f8bd7c")
 		)
 		(pin "2"
-			(uuid "9d80c4d4-2d7e-41c6-9775-01df75c32190")
+			(uuid "038b6cd3-18d9-47d3-92d4-1b8206155134")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -11411,10 +11424,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "e5ce961f-06cc-44be-9c41-49cd7eb5464f")
+			(uuid "548045e2-be3c-4db2-976e-1c4e50cfe931")
 		)
 		(pin "1"
-			(uuid "b5ce8857-f9da-4463-99c6-144d9f2068ad")
+			(uuid "56ac4de4-7154-414c-aa66-2086ddaecc35")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -11533,14 +11546,14 @@
 				)
 			)
 		)
+		(pin "1"
+			(uuid "7ae78f48-d4fe-433a-b6ef-ea1ac94cfc47")
+		)
 		(pin "2"
-			(uuid "91128afa-7fd4-4bfb-b11e-793353b32991")
+			(uuid "5bc5d87f-21e2-4f5d-a482-e98ced7bfb51")
 		)
 		(pin "3"
-			(uuid "c599130a-89f0-48df-8dbc-5510d64ee52e")
-		)
-		(pin "1"
-			(uuid "c475e744-4266-42b7-8cbd-5950394fc3b4")
+			(uuid "8262fee4-507c-454e-b0dc-850f60934c4d")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -11659,14 +11672,14 @@
 				)
 			)
 		)
-		(pin "3"
-			(uuid "82632728-76d8-4cdd-b124-dedbf647a5d9")
-		)
 		(pin "2"
-			(uuid "54df31d2-2798-4757-bfbe-587d8106a1a5")
+			(uuid "2b3cc0a2-1b06-411a-a45c-bea36acff88e")
 		)
 		(pin "1"
-			(uuid "d925d740-5240-4cb3-a481-2aa1f294fd03")
+			(uuid "803d6b44-5020-4ead-ba3c-b5412fcf7b9f")
+		)
+		(pin "3"
+			(uuid "7b0df4fd-6062-4f0f-99d8-3769f008736a")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -11742,10 +11755,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "31692521-3dab-4a3e-9776-1bb64d2ab099")
+			(uuid "55a7fd6b-e779-484d-8a38-0f23ee9d60a2")
 		)
 		(pin "1"
-			(uuid "b1ab1d67-c4de-4e75-a306-1f10ff717732")
+			(uuid "a82d5da2-aa52-4e4a-80cf-77cda743e6eb")
 		)
 		(instances
 			(project "lumina_v2_hand"
@@ -11820,11 +11833,11 @@
 				)
 			)
 		)
-		(pin "2"
-			(uuid "c21352fb-649c-4c56-928e-101c35b5c4d4")
-		)
 		(pin "1"
-			(uuid "9add78f5-f493-4ff5-aee0-cc054704ff1a")
+			(uuid "8701a8bb-1572-4628-ab48-4175ebba36aa")
+		)
+		(pin "2"
+			(uuid "06ba4807-0803-49f8-9ba9-c342e85dfb2f")
 		)
 		(instances
 			(project "lumina_v2_hand"

@@ -1,6 +1,6 @@
 ﻿Comment,Designator,Footprint,LCSC Part #,Manufacturer Part,Quantity
 USB-C power,J2,USB_C_Receptacle_HRO_TYPE-C-31-M-17,C283540,TYPE-C-31-M-17,1
-2A slow,F1,Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder,C3158638,SF-1206S200-2,1
+JK30-185,F1,C_Disc_D9.0mm_W2.5mm_P5.00mm,C369103,JK30-185,1
 SMAJ6.0A TVS,D1,D_SMA_Handsoldering,C223993,SMAJ6.0A,1
 100nF,"C2,C14,C15",C_Disc_D5.0mm_W2.5mm_P5.00mm,,,3
 100uF 25V,C1,CP_Radial_D8.0mm_P3.50mm,,,1

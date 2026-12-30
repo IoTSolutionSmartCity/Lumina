@@ -1,6 +1,6 @@
 # Lumina V2 lamp controller, hand-solder version
 
-You solder 31 parts with a normal iron, then plug in a ready-made ESP32-S3 board. All resistors and capacitors have legs (插件). Nine small parts lie flat on the board: J2, F1, D1, D2 and Q1 to Q5. It does the same job as the [SMT version](../PCB-V2-USB-C/README.md): one USB-C cable for the lamp, a 5 V LED strip and a back light with its own switch. The size, screw holes, USB-C position and LED terminal are the same too.
+You solder 31 parts with a normal iron, then plug in a ready-made ESP32-S3 board. The resistors, the capacitors and the fuse have legs (插件). Eight small parts lie flat on the board: J2, D1, D2 and Q1 to Q5. It does the same job as the [SMT version](../PCB-V2-USB-C/README.md): one USB-C cable for the lamp, a 5 V LED strip and a back light with its own switch. The size, screw holes, USB-C position and LED terminal are the same too.
 
 ![Board](lumina_v2_hand_board.png)
 
@@ -39,7 +39,7 @@ Do this before you order anything.
 | Part | Value | Quantity | 立创商城 number |
 |---|---|---|---|
 | J2 | USB-C socket, 6 pins, power only | 1 | C283540 |
-| F1 | Fuse 2 A slow, 1206 | 1 | C3158638 |
+| F1 | JK30-185 resettable fuse (自恢复保险丝), legs 5.1 mm apart | 1 | C369103 |
 | D1 | SMAJ6.0A | 1 | C223993 |
 | D2 | SS34 | 1 | C8678 |
 | Q1, Q2, Q3, Q4 | AO3400A | 4 | C20917 |
@@ -53,10 +53,10 @@ Do this before you order anything.
 You need a temperature-controlled iron, thin solder, flux, tweezers and a multimeter.
 
 1. **J2 first**, while there is space around it. Solder the four metal tabs, then the six pins with flux. Remove bridges with solder wick.
-2. **F1, D1 and D2.** F1 has no direction. **The stripe on D1 points right and the stripe on D2 points left**, as printed on the board.
+2. **D1 and D2. The stripe on D1 points right and the stripe on D2 points left**, as printed on the board.
 3. **Q1 to Q5:** they fit only one way. **Q5 is the AO3401A.** It looks the same as the others, so keep it apart.
 4. **Resistors:** no direction. Lay them flat, because the ESP32 board sits above them. Check each value with the multimeter first. Cut the legs short underneath.
-5. **C2, C14 and C15:** no direction.
+5. **C2, C14, C15 and F1:** no direction. Do not push the body of F1 down onto the board or cover it. It gets hot when it trips.
 6. **C3 and C1:** the long leg goes in the hole marked `+`. The stripe on the can is the minus side. **The wrong way round, they can burst.**
 7. **J6 and J7:** push both sockets onto the ESP32 board's pins, put them in the PCB, and solder them. This keeps them straight. Then unplug the ESP32 board.
 8. **J3 and J5:** the wire holes of J5 face the right edge.
@@ -87,13 +87,16 @@ Test each colour alone, then switch the back light off and on. Then run full whi
 
 ## Limits
 
-- **25 LEDs at most**, because of the 2 A fuse. The firmware expects 15.
-- The fuse is the only protection against a short circuit in the LED wires. The SMT version also has an electronic limit.
+- **20 LEDs at most**, because of the fuse. The firmware expects 15.
+- **Use JK30-185 for F1.** JK30-160 also works with 15 LEDs. JK30-125 fits the holes, but it can only hold about 0.96 A at 50 °C, and the lamp uses 0.83 to 0.98 A at full white. It may switch the lamp off by itself. JK30-200 and larger are too wide.
+- **If the fuse trips**, the lamp goes dark. Unplug it, find the fault, wait a few minutes and plug it in again.
+- JK30-185 trips at 3.7 A or more, so with a 3 A charger the charger itself usually stops a short circuit first. The SMT version also has an electronic limit.
+- F1 is up to 20.2 mm tall. The Black & Walnut lamp has 24.5 mm there.
 - The ESP32 board stands about 16 mm above this PCB. The Black & Walnut lamp has 24.5 mm there. The fit was checked by numbers only, and not for the other lamps.
 
 ## Simulated, not built
 
-The circuit was simulated from the connections in the PCB file, with typical and worst-case parts: power-on, dimming, back light, charger reading and 25 LEDs. The LED strip and ESP32 were estimates. The only weak point was the ESP32's 5 V pin, which fell to 3.99 V with a 4.75 V charger and a poor cable. The copper loses at most 23 mV on any path at 25 LEDs.
+The circuit was simulated from the connections in the PCB file, with typical and worst-case parts: power-on, dimming, back light and charger reading. The LED strip and ESP32 were estimates. The only weak point was the ESP32's 5 V pin, which can fall to about 3.9 V with a 4.75 V charger and a poor cable. The copper loses at most 19 mV on any path at 20 LEDs.
 
 ## Why it is designed this way
 
