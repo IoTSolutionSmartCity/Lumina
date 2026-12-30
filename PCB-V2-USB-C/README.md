@@ -2,6 +2,8 @@
 
 One USB-C cable powers the LEDs and the ESP32, and flashes the firmware. The board is 50 x 78 mm with the same holes, USB-C position and LED terminal as the 12 V board in [`PCB-V2`](../PCB-V2/README.md).
 
+**To solder it yourself, use the [hand-solder version](../PCB-V2-Hand-Solder/README.md).** U4 on this board cannot be soldered with a normal iron.
+
 ![Board](lumina_v2_usb_board.png)
 
 Open `lumina_v2_usb.kicad_pro` in KiCad 10. The schematic is also in `lumina_v2_usb_schematic.pdf`. The reasons are in [WHY_THIS_DESIGN.md](WHY_THIS_DESIGN.md).

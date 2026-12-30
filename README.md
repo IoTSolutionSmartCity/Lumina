@@ -370,7 +370,7 @@ Root Config/
 | RGBW PWM Pins | Red GPIO 10, Green GPIO 11, Blue GPIO 9, White GPIO 12 (12 V V2 board; back light switch on the USB-C board) |
 | Built-in Status LED Pin | GPIO 48 (active HIGH) |
 | External Driver | Four low-side logic-level N-MOSFET channels |
-| Hardware Design | [`PCB-V2`](PCB-V2/README.md) (12 V) or [`PCB-V2-USB-C`](PCB-V2-USB-C/README.md) (5 V from USB-C) (V1 notes: `ESP32-S3-N16R8/RGBW_PWM_DRIVER.md`) |
+| Hardware Design | [`PCB-V2`](PCB-V2/README.md) (12 V) or [`PCB-V2-USB-C`](PCB-V2-USB-C/README.md) (5 V from USB-C) or [`PCB-V2-Hand-Solder`](PCB-V2-Hand-Solder/README.md) (the same, for soldering by hand) (V1 notes: `ESP32-S3-N16R8/RGBW_PWM_DRIVER.md`) |
 | Lamp Body | [`Enclosure`](Enclosure/README.md) (V1 look), [`Enclosure-Wood`](Enclosure-Wood/README.md) or [`Enclosure-Black-Walnut`](Enclosure-Black-Walnut/README.md) |
 | Serial Baud Rate | 115200 |
 | HomeSpan Category | Lighting |
