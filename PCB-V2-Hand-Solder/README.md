@@ -21,7 +21,7 @@ Do this before you order anything.
 
 - **PCB:** upload `fabrication/lumina_v2_hand_gerbers.zip`. 2 layers, 1.6 mm, no SMT.
 - **Parts:** the table below. Buy a few spare transistors.
-- **LED strip and charger:** the same as for the [SMT version](../PCB-V2-USB-C/README.md#what-to-buy).
+- **LED strip and charger:** the same as for the [SMT version](../PCB-V2-USB-C/README.md#what-to-buy). Use a 3 A cable of 1 m or shorter. With a weak charger and a long thin cable, the ESP32 may restart.
 
 ### Resistors and capacitors, with legs
 
@@ -90,6 +90,10 @@ Test each colour alone, then switch the back light off and on. Then run full whi
 - **25 LEDs at most**, because of the 2 A fuse. The firmware expects 15.
 - The fuse is the only protection against a short circuit in the LED wires. The SMT version also has an electronic limit.
 - The ESP32 board stands about 16 mm above this PCB. The Black & Walnut lamp has 24.5 mm there. The fit was checked by numbers only, and not for the other lamps.
+
+## Simulated, not built
+
+The circuit was simulated from the connections in the PCB file, with typical and worst-case parts: power-on, dimming, back light, charger reading and 25 LEDs. The LED strip and ESP32 were estimates. The only weak point was the ESP32's 5 V pin, which fell to 3.99 V with a 4.75 V charger and a poor cable. The copper loses at most 23 mV on any path at 25 LEDs.
 
 ## Why it is designed this way
 
