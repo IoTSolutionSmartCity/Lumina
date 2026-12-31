@@ -66,6 +66,7 @@ Cut the vinyl with a knife plotter, never a laser: laser-cutting PVC vinyl gives
 - M3 half-thread hex screws, 12.9 grade: 100 of M3 x 35 and 50 of M3 x 50. Photos: [`components/螺絲`](components/螺絲/README.md)
 - 360 degree damping hinge, holeless stainless steel, 2.0 N·m, between the bracket and the lamp body. Drawing: [`components/轉軸`](components/轉軸/README.md)
 - 5506 photoresistor, 10 pieces. Specs: [`components/光敏電阻`](components/光敏電阻/README.md)
+- E54-24LD12C 24 GHz presence radar, 3.0 to 3.6 V, UART. Specs and pins: [`components/毫米波雷達`](components/毫米波雷達/README.md)
 
 ## Use and open
 
