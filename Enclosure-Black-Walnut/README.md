@@ -67,6 +67,9 @@ Cut the vinyl with a knife plotter, never a laser: laser-cutting PVC vinyl gives
 - 360 degree damping hinge, holeless stainless steel, 2.0 N·m, between the bracket and the lamp body. Drawing: [`components/轉軸`](components/轉軸/README.md)
 - 5506 photoresistor, 10 pieces. Specs: [`components/光敏電阻`](components/光敏電阻/README.md)
 - E54-24LD12C 24 GHz presence radar, 3.0 to 3.6 V, UART. Specs and pins: [`components/毫米波雷達`](components/毫米波雷達/README.md)
+- Black 2020 corner brackets with covers for the feet: each set has one bracket, one cover, two black M5 x 8 screws and two M5 T-nuts. Photo: [`components/直角角碼`](components/直角角碼/README.md)
+- Dark acrylic 2020 2-hole L connecting plate, for the middle joint. Photo: [`components/亞克力連接片`](components/亞克力連接片/README.md)
+- Black small folding hook for 20 profile, with T-nuts and M4 screws. Photo: [`components/掛鉤`](components/掛鉤/README.md)
 
 ## Use and open
 
