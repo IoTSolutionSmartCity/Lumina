@@ -61,6 +61,11 @@ Cut the vinyl with a knife plotter, never a laser: laser-cutting PVC vinyl gives
 - Screws: seven M4 x 8 countersunk black, four M5 x 12, two M5 x 10, six M3 x 10 for the LED mounts, three M3 x 20, four nylon M3 x 8, four 3 x 12 wood screws
 - 5 V 4-wire common-anode RGB strip, 60 LED per metre, 10 mm wide: 750 mm
 - 4-core cable, 12 mm push button, USB-C 5 V 3 A charger, C-to-C cable with a plug body up to 12.5 x 7 mm
+- SHT3X-DIS temperature and humidity sensor, 12 x 12 mm, 3-5 V. Photo and wiring: [`components/溫濕度傳感器`](components/溫濕度傳感器/README.md)
+- Black aluminium standoffs, M3 x 12, outer diameter 5 mm: 10. Photo: [`components/鋁柱`](components/鋁柱/README.md)
+- M3 half-thread hex screws, 12.9 grade: 100 of M3 x 35 and 50 of M3 x 50. Photos: [`components/螺絲`](components/螺絲/README.md)
+- 360 degree damping hinge, holeless stainless steel, 2.0 N·m, between the bracket and the lamp body. Drawing: [`components/轉軸`](components/轉軸/README.md)
+- 5506 photoresistor, 10 pieces. Specs: [`components/光敏電阻`](components/光敏電阻/README.md)
 
 ## Use and open
 
